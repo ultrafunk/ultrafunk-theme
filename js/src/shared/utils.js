@@ -7,16 +7,12 @@
 
 import { newDebugLogger } from './debuglogger.js';
 import { showSnackbar }   from './snackbar.js';
+import { THEME_ENV }      from '../config.js';
 
 import {
   settings,
   PREF_PLAYER,
 } from '../settings/settings.js';
-
-import {
-  IS_PROD_BUILD,
-  THEME_ENV,
-} from '../config.js';
 
 
 /*************************************************************************************************/
@@ -25,10 +21,6 @@ import {
 const debug = newDebugLogger('utils');
 
 const SITE_URL_LIST = `${THEME_ENV.siteUrl}/list`;
-
-const validUrlRegEx = IS_PROD_BUILD
-  ? /^https:\/\/ultrafunk\.com[/?&=%A-Za-z0-9\-_.~+]*$/
-  : /^https:\/\/wordpress\.ultrafunk\.com[/?&=%A-Za-z0-9\-_.~+]*$/;
 
 const DOMParserInstance = new DOMParser();
 
@@ -209,13 +201,14 @@ export function navToUrl(destUrl)
 
 function isValidUrl(destUrl)
 {
-  // URL.parse() static method requires Chrome & Firefox v126, Safari v18.0
-  // https://caniuse.com/mdn-api_url_parse_static
+  if (URL.canParse !== undefined)
+    return (destUrl.startsWith(THEME_ENV.siteUrl)) && (URL.canParse(destUrl));
 
-  if (URL.parse !== undefined)
-    return ((destUrl.startsWith(THEME_ENV.siteUrl)) && (URL.parse(destUrl) !== null));
-  else
-    return (destUrl.match(validUrlRegEx) !== null);
+  // URL.canParse() static method requires Chrome & Firefox v126, Safari v18.0
+  // https://caniuse.com/mdn-api_url_parse_static
+  debug.error('URL.canParse() static method is not available in this browser version!');
+
+  return false;
 }
 
 export function getListPlayerUrl(destUrl)

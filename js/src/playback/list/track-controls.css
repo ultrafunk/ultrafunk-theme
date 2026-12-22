@@ -53,11 +53,11 @@
   }
 
   &.adding {
-    animation: track-adding-animation 400ms;
+    animation: track-adding-animation 500ms;
   }
 
   &.removing {
-    animation: track-removing-animation 200ms;
+    animation: track-removing-animation 250ms;
   }
 
   .track-artists-links,

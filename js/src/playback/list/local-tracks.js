@@ -49,7 +49,7 @@ import {
 const debug = newDebugLogger('local-tracks');
 
 const m = {
-  jsmediatags: null,
+  jsMediaTags: null,
   audioFilesArray: [],
   addTracksStartTime: 0,
   addTracksHtmlTime:  0,
@@ -112,7 +112,7 @@ function getSelectedFiles(eventType, audioFilesList)
   {
     showTracksLoadingUi();
 
-    if (m.jsmediatags === null)
+    if (m.jsMediaTags === null)
       loadJsMediaTagsScript();
     else
       setTimeout(() => inserLocalTracksHtml(), 100); // Yield here so loading-UI displays faster
@@ -192,7 +192,7 @@ function loadJsMediaTagsScript()
 
   scriptTag.onload = () =>
   {
-    m.jsmediatags = window.jsmediatags;
+    m.jsMediaTags = window.jsmediatags;
     setTimeout(() => inserLocalTracksHtml(), 100); // Yield here so loading-UI displays faster
   };
 }
@@ -306,7 +306,7 @@ function setTracksMetadata()
     trackElement.setAttribute('data-track-file-type', fileType);
     trackElement.setAttribute('data-track-file-size', file.size);
 
-    m.jsmediatags.read(file,
+    m.jsMediaTags.read(file,
     {
       onSuccess: (mediaTags) =>
       {
